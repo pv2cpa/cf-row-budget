@@ -1,0 +1,21 @@
+{
+  "name": "cf-row-budget",
+  "version": "0.1.0",
+  "private": true,
+  "description": "CI budgets for Cloudflare SQLite Durable Object and D1 rows read and written.",
+  "type": "module",
+  "engines": { "node": ">=22.19.0" },
+  "exports": { ".": { "types": "./src/index.d.ts", "import": "./src/index.js" } },
+  "types": "./src/index.d.ts",
+  "files": ["src", "README.md", "LICENSE", "CHANGELOG.md"],
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test test/unit.test.mjs test/workerd.test.mjs",
+    "test:unit": "node --test test/unit.test.mjs",
+    "test:workerd": "node --test test/workerd.test.mjs",
+    "demo": "node examples/demo.mjs",
+    "prepublishOnly": "node -e \"console.error('Publishing is intentionally disabled in this release candidate.'); process.exit(1);\""
+  },
+  "devDependencies": { "miniflare": "5.20261208.1" },
+  "keywords": ["cloudflare", "durable-objects", "d1", "sqlite", "testing", "ci"]
+}
