@@ -55,4 +55,10 @@ Use short, constant slugs for workloads and labels. Reports contain `workload`, 
 
 Supply at least one ceiling as a plain object. Growth checks large minus small for the same workload. Test the returned data as well as the budget. If your instrumentation might change, assert expected labels or statement counts separately: resource ceilings don't prove all intended work was measured. Exceeding a ceiling throws `BudgetExceededError`; empty or malformed reports also fail.
 
+## D1 example: an inbox that polls for new messages
+
+Run `npm run demo:d1-inbox` after `npm ci`. The fixture uses two synthetic mailbox sizes and the same two poll steps: new arrivals, then an empty poll. Both implementations must return the same message IDs; one new message has the same timestamp as the previous cursor. With this pinned local runtime, the history sweep reads 136 then 2,056 rows, while the indexed cursor reads 7 at both sizes. Seed work is separate.
+
+This fixture assumes a stable, append-only ordering for the watermark. If messages can arrive *behind* your cursor, handle late arrival explicitly (for example, with an ingestion sequence, or an overlap window and deduplication). This is a local regression check, not an account billing estimate.
+
 [MIT license](LICENSE)
